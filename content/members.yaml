@@ -1,0 +1,49 @@
+# メンバー名簿
+# - 年度が変わったら、ここを書き換えるだけでメンバーページが更新されます。
+# - name は researchmap の著者名と照合して、自動トピックスの「〇〇さんが発表しました」に使います。
+#   英語表記で登録されることがある場合は aliases に書いてください。
+year: 2026年度
+
+faculty:
+  - name: 小澤 賢司
+    name_en: Kenji Ozawa
+    title: 教授
+    title_en: Professor
+    researchmap: https://researchmap.jp/sabuchan
+    keywords: [マイクロホンアレイによる音源分離, 音響信号処理, 臨場感, 音色, 聴覚モデル, 電子打診]
+    aliases: ["Kenji Ozawa", "OZAWA Kenji", "K\\. ?Ozawa"]
+  - name: 鳥谷 輝樹
+    name_en: Teruki Toya
+    title: 助教
+    title_en: Assistant Professor
+    researchmap: https://researchmap.jp/t-toya
+    homepage: https://teruki-toya.github.io/
+    keywords: [骨導音, 自己聴取音声, 中耳診断, 聴覚・音声科学, 音響信号処理]
+    aliases: ["Teruki Toya", "TOYA Teruki", "T\\. ?Toya"]
+
+students:
+  - group: 修士課程
+    members:
+      - {name: Zhang Zhi}
+      - {name: 草田 晃彦}
+      - {name: 清水 唯衣}
+      - {name: 清水 圭吾}
+      - {name: 粟盛 智也}
+  - group: 学部（卒業研究）
+    members:
+      - {name: 小林 雅尚}
+      - {name: 近藤 毅弥}
+      - {name: 高橋 仁太}
+  - group: キャリアハウス
+    members:
+      - {name: 伊藤 匠}
+      - {name: 酒井 陽菜}
+      - {name: 渡辺 三琴}
+
+# 修了生・卒業生（ページには表示しません。自動トピックスの名前の照合に使います）
+alumni:
+  - {name: 両角 有真, aliases: ["Yuma Morozumi"]}
+  - {name: 松井 希和}
+  - {name: 三木 歩}
+  - {name: 松土 沙紀}
+  - {name: 小畑 有里佳}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set active = 'research' %}
+{% block title %}研究プロジェクト｜{{ site.name.ja }}{% endblock %}
+{% block main %}
+<div class="wrap page stack-l">
+  <div class="block-head"><div><span class="eyebrow">RESEARCH</span><h1 class="page-title">研究プロジェクト</h1>
+    <p>聴覚科学と音響情報処理の研究に取り組んでいます。</p></div></div>
+  {% for p in projects if p.featured and p.status != 'ended' %}{{ m.project_card(p, root, big=true) }}{% endfor %}
+  <div class="grid-3">
+    {% for p in projects if not p.featured and p.status != 'ended' %}{{ m.project_card(p, root) }}{% endfor %}
+  </div>
+
+  {% set ended = projects|selectattr('status', 'equalto', 'ended')|list %}
+  {% if ended %}
+  <section class="block past-grants" aria-labelledby="h-ended">
+    <h2 id="h-ended">終了したプロジェクト</h2>
+    <div class="ended-list">
+      {% for p in ended %}
+      <a class="ended" href="{{ root }}research/{{ p.slug }}.html">
+        <span class="muted">{{ L(p.period, 'ja') }}{% if p.funding %} · {{ L(p.funding, 'ja') }}{% endif %}</span>
+        <strong>{{ L(p.title, 'ja') }}</strong>
+        <span>{{ L(p.subtitle, 'ja') }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if other_grants %}
+  <section class="block past-grants" aria-labelledby="h-grants">
+    <h2 id="h-grants">これまでの研究課題</h2>
+    <p class="note">教員の researchmap に登録された研究課題のうち、上のプロジェクトに含まれないもの（自動更新）。</p>
+    <ul class="grant-list">{% for g in other_grants %}{{ m.grant_row(g) }}{% endfor %}</ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

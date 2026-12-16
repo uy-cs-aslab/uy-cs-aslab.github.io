@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% set active = 'lab' %}
+{% block title %}研究室紹介｜{{ site.name.ja }}{% endblock %}
+{% block main %}
+<div class="wrap page">
+  <div class="block-head"><div><span class="eyebrow">LAB</span><h1 class="page-title">研究室紹介</h1><p>{{ lab.intro|jp }}</p></div></div>
+  <h2 class="sub-head">研究室の様子</h2>
+  <div class="gallery">
+    {% for ph in lab.photos %}
+    <figure class="photo"><img src="{{ root }}{{ ph.src }}" alt="{{ ph.caption }}" loading="lazy"><figcaption>{{ ph.caption }}</figcaption></figure>
+    {% endfor %}
+  </div>
+  <h2 class="sub-head">所在地</h2>
+  <p>{{ site.affiliation.ja }}<br>{{ site.address.ja }}</p>
+</div>
+{% endblock %}

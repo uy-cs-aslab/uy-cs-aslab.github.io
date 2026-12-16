@@ -1,0 +1,156 @@
+# トピックス（手書き分）
+# researchmap に登録された論文・発表・受賞は、自動でトピックスになります（ここに書く必要はありません）。
+# それ以外（配属・卒業式・発表会・イベント・採択の知らせなど）をここに追記してください。
+# 新しいものを上に足していくと見やすいですが、順番はビルド時に日付で並べ替えられます。
+#
+# 書き方:
+# - date: 2026-12          # YYYY-MM または YYYY-MM-DD
+#   kind: event            # event（行事） / paper（論文） / talk（発表） / award（受賞） / other
+#   text: 本文。リンクは [表示する文字](https://...) と書きます。
+#   image: assets/img/topics/xxx.jpg   # 任意（写真を載せるとき）
+#
+# 自動トピックスを隠したいときは content/overrides.yaml の topics_hide に業績IDを書きます。
+
+- date: 2026-09
+  kind: talk
+  text: >-
+    今春に修士課程を修了した両角有真さんの論文が、約2週間のうちに3件の国際会議で発表されるという快挙を達成しました。
+    9月6日に[ICCE Berlin 2026](https://icce-berlin.org/2026/)、9月9日に[IWAENC 2026](https://iwaenc2026.org/)、
+    9月17日に[SPECOM 2026](https://specom.feit.ukim.edu.mk/)にて発表されました。
+- date: 2026-09
+  kind: talk
+  text: >-
+    [SPECOM 2026](https://specom.feit.ukim.edu.mk/)では、両角さんの論文を鳥谷助教が発表しました。また、その直後には草田さんも発表を行いました。
+- date: 2026-09
+  kind: talk
+  text: >-
+    9月8日から10日にかけて、金沢工業大学にて[日本音響学会第156回（2026年秋季）研究発表会](https://acoustics.jp/annualmeeting/)が開催されました。
+- date: 2026-04
+  kind: event
+  text: >-
+    卒研生として小林雅尚さん、近藤毅弥さん、高橋仁太さんの3名が当研究室に配属となりました。
+    昨年度卒業生の清水圭吾さん、粟盛智也さんの2名は修士に進学し、引き続き当研究室メンバーとなりました。
+- date: 2026-04
+  kind: event
+  text: 4月7日に入学式が行われました。
+- date: 2026-04
+  kind: talk
+  text: >-
+    11th International Conference on Information and Communication Technology for Intelligent Systems (ICTIS 2026) と
+    3rd International Conference on "Innovations in Biotechnology and Health Sciences" (BIOCOM 2026) にて小澤教授が発表を行います。
+- date: 2026-03
+  kind: paper
+  text: 松井希和さんの論文が国際会議[BioCom 2026](https://ictisthailand.com/)に採択されました。
+- date: 2026-03
+  kind: talk
+  text: 日本音響学会第155回（2026年春季）研究発表会にて鳥谷助教、両角さんが発表を行いました。
+- date: 2026-03
+  kind: event
+  text: >-
+    3月19日に修了式・卒業式が行われました。M2の両角有真さんが修士課程を修了、卒研生の清水圭吾さん、松井希和さん、三木歩さん、粟盛智也さんの4名が学部を卒業しました。おめでとうございます！
+  image: assets/img/topics/2026-03-graduation.jpg
+- date: 2026-02
+  kind: paper
+  text: 松土沙紀さん（2022年卒）・小畑有里佳さん（2021年卒）の論文が国際会議[ICTIS 2026](https://ictisthailand.com/)に採択されました。
+- date: 2026-02
+  kind: event
+  text: サイエンスコミュニケーション発表会が行われました。
+- date: 2026-02
+  kind: award
+  text: 卒業研究発表会が行われ、松井希和さんが優秀発表賞に選出されました。
+- date: 2026-02
+  kind: event
+  text: 修士最終発表会が行われました。
+- date: 2026-01
+  kind: paper
+  text: >-
+    鳥谷助教が金沢大学との共同研究として実施したSFI (Sweep Frequency Impedance) 法による中耳診断法の論文が
+    [米国音響学会誌 (JASA)](https://pubs.aip.org/asa/jasa/article/158/6/4321/3373824/Detection-of-ossicular-chain-pathologies-using)に掲載されました。
+- date: 2025-12
+  kind: talk
+  text: "[日米音響学会ジョイントミーティング](https://acousticalsociety.org/honolulu-2025/)で鳥谷助教が発表を行いました。"
+- date: 2025-12
+  kind: event
+  text: B4工学研修II発表会が行われました。
+- date: 2025-12
+  kind: talk
+  text: 国際会議 AIGC 2025 にて小澤教授が発表（オンライン）を行いました。
+- date: 2025-11
+  kind: talk
+  text: "[日本音響学会聴覚研究会](https://asj-hcom.acoustics.jp/schedule/schedule_25_11.html)にて清水圭吾さんが発表を行いました。"
+- date: 2025-11
+  kind: event
+  text: M1中間発表が行われました。
+- date: 2025-10
+  kind: paper
+  text: >-
+    今春に修士修了された有泉さんが、国際会議[ICICT2025](https://icict.co.uk/)において発表した論文を収めた
+    [書籍](https://link.springer.com/chapter/10.1007/978-981-96-6932-5_46)が刊行されました。
+- date: 2025-10
+  kind: event
+  text: 歓迎会を行いました。今回は小澤教授、鳥谷助教、修士生、学部生が参加しました。
+- date: 2025-10
+  kind: talk
+  text: >-
+    [The 18th International Congress on Image and Signal Processing, BioMedical Engineering, and Informatics (CISP-BMEI 2025)](http://www.cisp-bmei.cn/)
+    にて小澤教授、両角さんが発表を行いました。
+- date: 2025-09
+  kind: talk
+  text: "[第24回情報科学技術フォーラム（FIT2025）](https://www.ipsj.or.jp/event/fit/fit2025/index.html)にて小澤教授、清水唯衣さんが発表を行いました。"
+- date: 2025-09
+  kind: event
+  text: M2中間発表が行われました。
+- date: 2025-09
+  kind: talk
+  text: >-
+    [日本音響学会第154回（2025年秋季）研究発表会](https://acoustics.jp/annualmeeting/program/)にて
+    小澤教授、鳥谷助教、両角さん、草田さん、粟盛さん、松井さんが発表を行いました。
+- date: 2025-09
+  kind: talk
+  text: "[2025 IEEE 14th Global Conference on Consumer Electronics (GCCE 2025)](https://www.ieee-gcce.org/2025/index.html)にて鳥谷助教、清水唯衣さんが発表を行いました。"
+- date: 2025-09
+  kind: event
+  text: Zhangさんが新たにメンバーとして加わりました。
+- date: 2025-08
+  kind: event
+  text: Yanさんの修論発表が行われました。
+- date: 2025-07
+  kind: talk
+  text: "[応用音響研究会](https://asj-eacom.acoustics.jp/202507program/)にて両角さんが発表を行いました。"
+- date: 2025-07
+  kind: talk
+  text: "[The 31st International Congress on Sound and Vibration (ICSV31)](https://www.icsv31.org/)にて小澤教授、鳥谷助教が発表を行いました。"
+- date: 2025-07
+  kind: event
+  text: B4工学研修Ⅰ発表会が行われました。
+- date: 2025-07
+  kind: event
+  text: 前期お疲れ様会を行いました。今回は鳥谷助教、修士生、学部生が参加しました。
+- date: 2025-07
+  kind: paper
+  text: >-
+    アルプスアルパイン（株）との共同研究の成果が、日本感性工学会の英文論文誌
+    [International Journal of Affective Engineering](https://www.jstage.jst.go.jp/article/ijae/24/3/24_IJAE-D-24-00042/_article/-char/ja)に掲載されました。
+    修士2年生の両角さんが、学部卒業研究として取り組んだ成果を大学院進学後にとりまとめたものです。
+- date: 2025-06
+  kind: paper
+  text: >-
+    当研究室とアルプスアルパイン（株）の共同研究（2022年度実施）の成果論文が収められた
+    [書籍](https://link.springer.com/chapter/10.1007/978-981-96-4573-2_13)が刊行されました。
+- date: 2025-05
+  kind: paper
+  text: >-
+    鳥谷助教が金沢大学との共同研究として実施したSFI (Sweep Frequency Impedance) 法による中耳診断法の論文が
+    [米国音響学会誌 (JASA)](https://pubs.aip.org/asa/jasa/article/157/5/3624/3346871/Machine-learning-based-classification-of-middle)に掲載されました。
+    JASAは、基礎音響学に関して世界で最も権威のある雑誌です。
+- date: 2025-04
+  kind: award
+  text: >-
+    SoundHouse (OTO) 所属の松井さん（現・当研究室学部生）が、第14期マイハウス活動発表会で金賞を受賞しました。
+    （[発表会・受賞記事](https://www.eng.yamanashi.ac.jp/news/14788/)／[マイハウス（キャリアハウス）](https://www.eng.yamanashi.ac.jp/risu/myhouse/career/index.html)）
+- date: 2025-04
+  kind: event
+  text: 歓迎会を行いました。今回は鳥谷助教、修士生、学部生が参加しました。
+- date: 2025-03
+  kind: event
+  text: 2025年度の研究室配属が決定し、学部生4名が新たにメンバーに加わりました。

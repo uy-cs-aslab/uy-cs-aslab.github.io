@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">{{ site.hero.eyebrow }}</p>
+      <h1><span class="hl">{{ site.name.ja }}</span></h1>
+      <p class="hero-en" lang="en">{{ site.name.en }}</p>
+      <p class="hero-formal">{{ site.name_formal.ja }}｜{{ site.affiliation.ja|jp }}</p>
+      <p class="lead">{{ L(site.hero.lead, 'ja')|jpc }}</p>
+      <div class="tags">{% for k in L(site.hero.keywords, 'ja') %}<span class="tag">{{ k }}</span>{% endfor %}</div>
+    </div>
+    <img class="hero-art" src="{{ root }}assets/img/hero.jpg" alt="" width="320" height="320">
+  </div>
+</section>
+
+<div class="wrap stack-xl">
+  <section class="block" aria-labelledby="h-topics">
+    <div class="block-head">
+      <div><span class="eyebrow">TOPICS</span><h2 id="h-topics">トピックス</h2><p>研究室の最新情報。論文・学会発表・受賞は researchmap から自動で掲載されます。</p></div>
+      <a class="more" href="{{ root }}topics.html">すべてのトピックス →</a>
+    </div>
+    {{ m.topic_list(topics, t) }}
+  </section>
+
+  <section class="block" aria-labelledby="h-research">
+    <div class="block-head">
+      <div><span class="eyebrow">RESEARCH</span><h2 id="h-research">研究プロジェクト</h2><p>聴覚のしくみの理解から、音響信号処理、医療・ヘルスケア応用まで。</p></div>
+      <a class="more" href="{{ root }}research/index.html">すべてのプロジェクト →</a>
+    </div>
+    {% for p in projects if p.featured and p.status != 'ended' %}{{ m.project_card(p, root, big=true) }}{% endfor %}
+    <div class="grid-3">
+      {% for p in projects if not p.featured and p.status != 'ended' %}{{ m.project_card(p, root) }}{% endfor %}
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-people">
+    <div class="block-head">
+      <div><span class="eyebrow">MEMBERS &amp; LAB</span><h2 id="h-people">メンバーと研究室</h2></div>
+    </div>
+    <div class="grid-2">
+      <a class="link-card" href="{{ root }}members.html">
+        <span class="eyebrow">MEMBERS</span>
+        <strong>メンバー</strong>
+        <span>教員 {{ members.faculty|length }}名・学生 {{ members.students|sum(attribute='members', start=[])|length }}名（{{ members.year }}）</span>
+      </a>
+      <a class="link-card" href="{{ root }}lab.html" style="--bg-img:url('{{ root }}{{ lab.photos[0].src }}')">
+        <span class="eyebrow">LAB</span>
+        <strong>研究室紹介</strong>
+        <span>研究室の様子を写真で紹介します</span>
+      </a>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/site.js" defer></script>{% endblock %}
