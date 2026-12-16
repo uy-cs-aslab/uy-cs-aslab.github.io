@@ -1,0 +1,593 @@
+# 研究プロジェクト
+# - 並び順がそのまま表示順です。featured: true のものは大きく表示します。
+# - pi: 研究代表者（「研究代表：〇〇」と表示）。badge: lead（研究代表）/ collab（共同研究）/ ongoing（進行中）
+# - grants: researchmap の研究課題ID（rm:id）。研究課題に紐づく業績が自動で「関連業績」に入ります
+# - match: 業績タイトルに対する正規表現。マッチした業績も「関連業績」に入ります
+# - todo: 下書きで足りない情報のメモ。書いてある間はページ上に「要追記」として表示されます（埋まったら消してください）
+# - layers: 図がまだ無いときに、図の代わりに表示する段階図（4項目）
+# - status: ended にすると「終了したプロジェクト」として一覧の下に小さく表示します（トップには出ません）
+# - partners: 共同研究先（カードと詳細ページに表示）
+
+- slug: spatiotemporal
+  num: "01"
+  badge: lead
+  pi: 小澤
+  featured: true
+  status: active
+  eyebrow: SPATIOTEMPORAL SPECTRAL IMAGE PROCESSING
+  short: {ja: 時空間スペクトル画像処理, en: Spatiotemporal spectrum}
+  title:
+    ja: 音を「画像」として見て、聞きたい音だけを取り出す
+  subtitle:
+    ja: 多次元時空間スペクトルにおける特異点に着眼した音オブジェクト抽出・再生手法の確立
+  funding:
+    ja: 科研費 基盤研究(B)（2024–2027年度）
+  partners:
+    ja: 東北大学 電気通信研究所（坂本修一 教授）・秋田県立大学（渡邉貫治 准教授）との共同研究
+  image: assets/img/projects/st_principle.png
+  image_alt:
+    ja: 8個のマイクロホンを並べたアレイに正面から目的音、斜めから雑音が届いたときの時空間音圧分布画像と、その2次元フーリエ変換で得られる時空間振幅スペクトル。目的音は空間周波数の直流成分（0番ビン）に集まり、雑音はそれ以外のビンにも広がる。
+  tags: {ja: [マイクロホンアレイ, 時空間音圧分布画像, ISSS法, 画像インペインティング, 拡散モデル, 実時間処理]}
+  summary:
+    ja: >-
+      マイクロホンアレイの各出力（瞬時音圧）を輝度に変換して並べた「時空間音圧分布画像」を2次元フーリエ変換すると、
+      正面から届く目的音は空間周波数の直流成分という「特異点」に集まる。この性質を使う独自の雑音抑圧法（ISSS法）を軸に、
+      スペクトルを画像として修復する生成AIの導入や、小型コンピュータでの実時間動作に取り組み、
+      スマートフォンに載る小さなアレイで空間全体を「音オブジェクト」の集まりとして記録・再生することを目指す。
+  sections:
+    - heading: {ja: 背景と問い}
+      body:
+        ja: >-
+          最新のスマートフォンは複数のカメラで視覚の空間情報を自在に記録できるのに、マイクロホンはせいぜいステレオである。
+          音を、音源の位置情報まで含んだ「音オブジェクト」として記録・伝送・再生できれば、遠隔コミュニケーションや次世代の放送に役立つ。
+          しかし、空間分解能5°程度で音を分離するには、これまで100個ものマイクロホンを並べた大規模なシステムが必要だった。
+          「小さなシステムで音の空間情報を詳しく記録し、高い精度で再生することはできないか」が、この研究の問いである。
+    - heading: {ja: 原理：時空間スペクトルの特異点}
+      body:
+        ja: >-
+          直線状に並べたマイクロホンの出力を画像と見なすと、正面から届く目的音は全マイクロホンに同時に届くため「縦縞」になり、
+          その2次元スペクトルは空間周波数の直流成分（0番ビン）に局在する。斜めから届く雑音はマイクロホン間に時間差があるため、
+          スペクトルは全ビンに広がる。そこで、0番ビン以外の観測値から0番ビンに含まれる雑音成分を推定して差し引けば、
+          目的音だけを取り出せる。これを瞬時スペクトル推定に基づくスペクトル減算（ISSS法）と呼んでいる。
+          円弧状・平面状のアレイにも同じ考え方を広げており、国内外で特許を取得している。
+    - heading: {ja: これまでの成果}
+      results:
+        - year: "2018–2022"
+          venue: ICSAI 2018 / ICCE-TW 2020 / GCCE 2021 / ICEET 2022
+          title:
+            ja: ISSS法の確立と、平面アレイ・距離方向への拡張
+          figure: {value: "20 dB+", label: {ja: 3つの雑音源に対する雑音低減量（8マイクロホン直線アレイ）}}
+          text:
+            ja: >-
+              雑音の推定にニューラルネットワークを用いて、8マイクロホンの直線アレイで3つの雑音源を20 dB以上低減した。
+              さらに、スマートフォン背面に載る大きさの平面アレイで正面方向の目的音を抽出できることを示し、
+              仮想的な焦点を作る技術により、スマートフォンの短辺ほどの6 cmアレイ（4マイクロホン）で距離の異なる4音源を分離した。
+        - year: "2025–2026"
+          venue: CISP-BMEI 2025 / ICCE-Berlin 2026 / SPECOM 2026
+          title:
+            ja: 時空間スペクトルを「画像」として修復する：拡散モデルによるインペインティング
+          figure: {value: "約 −16 dB", label: {ja: 2つの雑音源が同じ側にあるときの残留雑音レベル（SDR 約16–18 dB）}}
+          text:
+            ja: >-
+              これまでは時間周波数ごとに独立して雑音を推定していたため、時空間の構造を生かせなかった。そこで、2次元スペクトルを画像と見なし、
+              目的音と雑音が重なる0番ビンを「欠けた部分」として、拡散モデルによる画像修復（インペインティング）で雑音成分を推定する方法を提案した。
+              振幅に加えて位相の情報も使うことで単一雑音下で約25 dBの抑圧を達成し、複数の雑音源を想定して学習させることで、
+              左右から同時に雑音が届く条件や、学習していない3〜4雑音源の条件でも雑音を抑えられることを示した。
+        - year: "2025"
+          venue: IEEE GCCE 2025
+          title:
+            ja: シングルボードコンピュータでの実時間動作
+          figure: {value: "10–20 dB", label: {ja: 実時間処理での雑音抑圧量（SDRは約10 dB改善）}}
+          text:
+            ja: >-
+              将来スマートフォンなどの小型機器に載せることを見据え、4個のMEMSマイクロホンを4 cm間隔で並べた小型アレイと
+              Raspberry Pi 4Bを用いて、ISSS法による雑音抑圧を実時間で動かした。64 msの短時間信号ごとに処理してつなぎ合わせる方法で、
+              10〜20 dBの雑音抑圧を実時間で実現した。
+      image: assets/img/projects/st_inpainting.png
+      image_alt:
+        ja: 拡散モデルによる時空間スペクトル画像のインペインティングで雑音成分を推定し、目的音を取り出す処理の流れ
+    - heading: {ja: 実機での検証}
+      body:
+        ja: >-
+          シングルボードコンピュータ（Raspberry Pi 4B）と市販の4chマイクロホンアレイを組み合わせた実験系を防音室内に構築し、
+          正面から届く音声を目的音、斜めから届く白色雑音を妨害音として評価した。
+      image: assets/img/projects/st_realtime.jpg
+      image_alt:
+        ja: Raspberry Pi 4B と、4 cm間隔で4個のマイクロホンが並んだ直線アレイキット、防音室内に設置した実験装置の写真
+    - heading: {ja: これから}
+      list:
+        ja:
+          - 画像修復による雑音推定の高精度化と、マイクロホン数を4個まで減らした小型化（直線状・平面状アレイ）
+          - フェーズドアレイの考え方で全方向を5°刻みに並列処理し、方向・距離の異なる複数の音オブジェクトを同時に抽出する
+          - 抽出した音オブジェクトを22.2ch音響システムで再生し、反射音の抽出・付加によって「スピーカより遠く」に聞こえる音像を実現する
+  grants: ["47329563", "30042667", "14678785"]
+  match: "時空間|spatio-?temporal|spatiotemporal|ISSS|2次元フーリエ|two-dimensional Fourier|2D[- ]FFT|inpainting|インペインティング|virtual focus|仮想焦点"
+
+- slug: open-ear
+  num: "02"
+  badge: lead
+  pi: 鳥谷
+  featured: true
+  status: active
+  eyebrow: OPEN-EAR ACOUSTIC CONTROL
+  short: {ja: 耳開放型音響制御, en: Open-ear control}
+  title:
+    ja: 耳を塞がずに、不要な音を消し、必要な音を届ける
+    en: Suppress what you don't need, deliver what you do — without covering the ears
+  subtitle:
+    ja: 骨導デバイスを用いた耳開放型騒音抑圧
+    en: Open-ear noise suppression using bone-conduction devices
+  funding:
+    ja: 科研費 若手研究（2024–2026年度）
+    en: JSPS KAKENHI Grant-in-Aid for Early-Career Scientists (PI)
+  image: assets/img/projects/wakate_concept.jpg
+  image_alt:
+    ja: 骨導・軟骨導デバイスで不要な音を逆相で抑圧し、必要な音を同相で増幅する耳開放型音響制御の概念図
+    en: Concept of open-ear acoustic control in which a bone/cartilage-conduction device cancels unwanted sound in antiphase and amplifies wanted sound in phase
+  tags: {ja: [骨導音, 軟骨伝導, 知覚的相殺, open-ear ANC], en: [Bone conduction, Cartilage conduction, Perceptual cancellation, Open-ear ANC]}
+  summary:
+    ja: >-
+      骨導・軟骨導デバイスから振幅と位相を調整した二次音を与え、耳を塞がずに外から届く音を打ち消す。
+      気導音と骨導音が聴覚系の中で打ち消し合う「知覚的相殺」の現象を手がかりに、
+      純音でおよそ10 dB、複合音で5–6 dBの抑圧を実現してきた。
+    en: >-
+      By presenting secondary sounds with adjusted amplitude and phase through bone- or cartilage-conduction devices,
+      we cancel external sounds without covering the ears. Building on "perceptual cancellation" — air- and
+      bone-conducted sounds cancelling each other within the auditory system — we have achieved about 10 dB of
+      suppression for pure tones and 5–6 dB for complex tones.
+  sections:
+    - heading: {ja: 背景, en: Background}
+      body:
+        ja: >-
+          耳を塞がずに外界から到来する不要音を抑圧し、必要な音を保持・強調する耳開放型音響制御が実現できれば、
+          周囲との音響的つながりを保った新たな聴覚支援・音響提示につながる。実環境では音源は必ずしも正面になく、
+          到来方向によって左右耳に生じる音の振幅・位相は異なるため、左右耳の状態に応じた二次音制御が必要となる。
+          骨導は頭部に機械振動を与えて頭蓋骨・軟組織などを介して音を伝える方式で、外耳道を閉塞せずに二次音を提示できる。
+          一方で骨導音知覚には、外耳道内放射に加えて中耳耳小骨の慣性や蝸牛の圧縮など直接観測が困難な複数の経路が関与し、
+          さらに一側に提示した骨導刺激は対側耳にも伝わる（クロストーク）。
+        en: >-
+          Open-ear acoustic control — suppressing unwanted sounds while preserving or emphasizing wanted ones without
+          occluding the ears — would enable new forms of hearing support that keep listeners acoustically connected to their
+          surroundings. Since real sources are not always in front, the amplitude and phase at the two ears differ, so the
+          secondary sound must be controlled for each ear. Bone conduction delivers sound via head vibration without
+          occluding the ear canal, but its perception involves several pathways that are hard to observe directly
+          (ear-canal radiation, ossicular inertia, cochlear compression), and stimulation on one side also reaches the
+          other ear (cross-talk).
+    - heading: {ja: これまでの成果, en: Results so far}
+      intro:
+        ja: >-
+          知覚的相殺の条件を聴取実験で求め、それをもとに二次音を設計するという方針で、
+          骨導による気導音抑圧の効果を段階的に高めてきた。
+        en: >-
+          We have measured perceptual-cancellation conditions in listening experiments and designed secondary sounds
+          from them, step by step improving the suppression of air-conducted sound by bone conduction.
+      results:
+        - year: "2023"
+          venue: INTER-NOISE 2023
+          pub: "44323790"
+          title:
+            ja: 骨導音による気導音の抑圧効果
+            en: Suppressing air-conducted sound with bone-conducted sound
+          figure: {value: "≈ 5 dB", label: {ja: 純音の抑圧量（平均）, en: mean suppression, pure tones}}
+          text:
+            ja: >-
+              250–8000 Hz の6周波数について、気導純音を最もよく抑圧する骨導純音の振幅・位相を極限法で求め、
+              平均約5 dBの抑圧を確認した。最適な振幅には大きな個人差がある一方、位相には参加者に共通する傾向がみられた。
+              個人ごとに設計した補償フィルタでは複合音で約1 dBにとどまり、定常雑音はほとんど抑圧できず、
+              広帯域化が課題として明らかになった。
+            en: >-
+              For six frequencies between 250 and 8000 Hz, the amplitude and phase of bone-conducted tones that best
+              suppress air-conducted tones were determined with the method of limits, giving about 5 dB of suppression
+              on average. Optimal amplitudes varied widely across listeners, whereas phases showed a common trend.
+              Participant-specific compensation filters, however, gave only about 1 dB for complex tones and almost
+              none for stationary noise, revealing broadband suppression as the key challenge.
+        - year: "2024–2025"
+          venue: {ja: 日本音響学会 研究発表会 ほか, en: ASJ meetings, etc.}
+          pub: ["48253645", "51216999"]
+          title:
+            ja: 開放耳・両耳提示への展開
+            en: Extending to open ears and binaural presentation
+          text:
+            ja: >-
+              耳を塞がない開放耳の条件でも、骨導提示音によって気導純音を抑圧できることを示した。
+              さらに、両耳に提示される気導音を抑圧するための骨導刺激の提示方式・手順を検討した。
+            en: >-
+              We showed that air-conducted tones can also be suppressed by bone-conducted sound when the ears are left
+              open, and examined setups and procedures of bone-conduction stimulation for suppressing binaurally
+              presented sounds.
+        - year: "2026"
+          venue: IEEE GCCE 2026
+          pub: "55619831"
+          title:
+            ja: 骨導と軟骨伝導による気導純音の知覚的抑圧の比較
+            en: Bone- vs. cartilage-conducted secondary sounds
+          figure: {value: "8.6 / 9.5 dB", label: {ja: 純音の抑圧量（骨導 / 軟骨伝導）, en: "pure tones, BC / CC"}}
+          text:
+            ja: >-
+              片耳の気導純音（250–4000 Hz）に対し、骨導・軟骨伝導の二次音の振幅と位相を調整して、
+              平均で骨導 8.6 dB、軟骨伝導 9.5 dB の抑圧を得た。1 kHz 以上では両者はほぼ同等で、
+              低域では軟骨伝導が 1.6–3.5 dB 上回った。外耳道内の音圧計測から、相殺は主に外耳道内で生じていることが示唆された。
+            en: >-
+              For monaural air-conducted tones (250–4000 Hz), adjusting the amplitude and phase of bone- and
+              cartilage-conducted secondary sounds yielded mean suppression of 8.6 dB (BC) and 9.5 dB (CC). Above 1 kHz
+              the two were nearly identical; at low frequencies CC was 1.6–3.5 dB better. Ear-canal sound-pressure
+              measurements suggested that cancellation occurs mainly within the ear canal.
+        - year: "2026"
+          venue: APSIPA ASC 2026
+          pub: "55619840"
+          title:
+            ja: 知覚的相殺に基づく骨導・軟骨伝導の伝達特性推定（PCATE）
+            en: Perceptual-Cancellation-based Auditory Transfer Estimation (PCATE)
+          figure: {value: "5–6 dB", label: {ja: 複合音の抑圧量（フィルタ適用）, en: "complex tones, with filters"}}
+          text:
+            ja: >-
+              知覚的相殺を「騒音を消す技術」としてだけでなく、骨導・軟骨伝導の聴覚伝達特性を推定する手段として捉え直す枠組み PCATE を提案した。5周波数で求めた相殺条件を補間して広帯域の特性を推定したところ、骨導ではU字型の利得特性、
+              軟骨伝導では平坦な特性が得られ、個人差の現れ方も周波数によって異なった。推定した特性から設計したフィルタにより、
+              純音で約5–10 dB、複合音で約5–6 dBの抑圧を達成した。
+            en: >-
+              We proposed PCATE, a framework that treats perceptual cancellation not only as a way to cancel noise but as
+              a means of estimating bone- and cartilage-conduction auditory transfer characteristics. Interpolating
+              cancellation conditions at five frequencies revealed a U-shaped gain characteristic for BC and a flatter one
+              for CC, with frequency-dependent individual differences. Filters designed from the estimates achieved
+              about 5–10 dB suppression for pure tones and 5–6 dB for complex tones.
+  grants: ["48253677"]
+  match: "(骨導|軟骨|bone[- ]conduct|cartilage).{0,40}(抑圧|相殺|suppress|cancell|騒音|noise)|(抑圧|suppress).{0,40}(骨導|bone)"
+
+- slug: sfi
+  num: "03"
+  badge: collab
+  pi: 鳥谷
+  featured: false
+  status: active
+  eyebrow: MIDDLE-EAR DIAGNOSIS (SFI)
+  short: {ja: SFI・中耳診断, en: SFI diagnosis}
+  title:
+    ja: 耳の中の音から、中耳の病態を見分ける
+    en: Telling middle-ear pathologies apart from sound measured in the ear
+  subtitle:
+    ja: 耳内で計測された音響応答の表現学習に基づく中耳疾患判別法の開発
+    en: Middle-ear disease classification based on representation learning of acoustic responses measured in the ear canal
+  funding:
+    ja: 金沢大学 理工研究域・医薬保健研究域との共同研究
+    en: Joint research with Kanazawa University
+  partner_url: https://sfimeter.com/
+  image: assets/img/projects/sfi_overview.jpg
+  image_alt:
+    ja: 静圧掃引付きSFI計測で得た音響応答を、テンソル分解と事前学習済みAIで潜在表現に変換し、正常・固着・離断を判別する流れの図
+    en: Pipeline from static-pressure-swept SFI measurement through tensor decomposition and pretrained AI to classification of normal, fixed and separated ears
+  tags: {ja: [伝音難聴, SFIメーター, 機械学習, 医工連携], en: [Conductive hearing loss, SFI meter, Machine learning, Medical engineering]}
+  summary:
+    ja: >-
+      外耳道内の静圧を掃引しながら周波数掃引インピーダンス（SFI）を計測し、周波数×静圧の多次元音響応答から、
+      テンソル分解や事前学習済みAIで潜在情報を抽出。耳小骨の固着・離断を非侵襲かつ客観的に判別する。
+    en: >-
+      Sweep frequency impedance (SFI) is measured while sweeping the static pressure in the ear canal. Latent information
+      is extracted from the resulting frequency × pressure responses using tensor decomposition and pretrained AI models
+      to classify ossicular fixation and separation non-invasively and objectively.
+  sections:
+    - heading: {ja: 背景と課題, en: Background}
+      body:
+        ja: >-
+          伝音難聴の原因となる耳小骨固着・離断等の中耳疾患では、病態に応じて治療方針や術式を選ぶ必要があり、
+          中耳の状態を非侵襲かつ客観的に評価する技術が求められている。一般的な純音インピーダンス検査（ティンパノメトリ）では、
+          固着と離断という異なる病態が類似した結果を示すことがあり、術前に病変の種類を見極める客観的な材料が十分とはいえない。
+        en: >-
+          In middle-ear diseases that cause conductive hearing loss, such as ossicular fixation and separation, treatment
+          and surgical approach depend on the pathology, so objective non-invasive assessment of the middle ear is needed.
+          Standard tympanometry can show similar results for these different pathologies, leaving clinicians without
+          sufficient objective information before surgery.
+    - heading: {ja: SFI計測とこれまでの成果, en: SFI and results so far}
+      body:
+        ja: >-
+          外耳道内に音響刺激を提示し、その周波数応答から中耳の動特性を評価する周波数掃引インピーダンス（SFI）計測法を、
+          金沢大学と共同で研究している。インパルス応答計測原理を導入して耐雑音性を高めた装置を用い、
+          共振周波数（RF）と音圧変化量（ΔSPL）による機械学習判別で、固着耳 AUC 0.86、離断耳 AUC 1.00 を得た。
+          さらに外耳道内の静圧を掃引しながら計測する静圧掃引付SFIを開発し、RF・ΔSPL の静圧依存性を明らかにした。
+        en: >-
+          With Kanazawa University we develop sweep frequency impedance (SFI) measurement, which presents acoustic stimuli
+          in the ear canal and evaluates middle-ear dynamics from the frequency response. With a noise-robust device based on
+          impulse-response measurement, machine-learning classification using resonance frequency (RF) and ΔSPL achieved
+          AUC 0.86 for fixation and 1.00 for separation. We also built SFI with static-pressure sweep and characterized how
+          RF and ΔSPL depend on static pressure.
+    - heading: {ja: 現在の取り組み, en: Current work}
+      list:
+        ja:
+          - 多次元音響応答からの潜在情報抽出：周波数×静圧の応答に対し、テンソル分解による多変量解析と、DINOv2 などの事前学習済みAIモデルによる表現学習の2つのアプローチを適用する。
+          - 潜在表現に基づく中耳疾患分類：抽出した潜在表現から、正常・固着・離断の3クラスを判別する。
+          - 従来法との比較：RF・ΔSPL に基づく既存の分類器と比べ、静圧掃引による応答変化が病態識別にどれだけ寄与するかを明らかにする。
+        en:
+          - Latent information is extracted from frequency × static-pressure responses with two approaches — tensor decomposition and representation learning with pretrained AI models such as DINOv2.
+          - A three-class classifier (normal / fixation / separation) is built on the learned representations.
+          - Performance is compared with the existing RF/ΔSPL classifier to clarify how much pressure-dependent information contributes.
+  grants: ["44397623"]
+  match: "SFI|sweep[- ]frequency impedance|周波数掃引インピーダンス|中耳|middle[- ]ear|ossicular|耳小骨|伝音難聴|conductive hearing|tympan|ティンパノ|Titan|TITAN|インピーダンスメーター"
+
+- slug: e-percussion
+  num: "04"
+  badge: lead
+  pi: 小澤
+  featured: false
+  status: active
+  eyebrow: ELECTRONIC PERCUSSION WITH MUSIC
+  short: {ja: 電子打診, en: Electronic percussion}
+  title:
+    ja: メロディを聴きながら、からだを「打診」する
+  subtitle:
+    ja: 音楽信号を用いた電子打診による体調管理の支援可能性の探求
+  funding:
+    ja: 科研費 挑戦的研究(萌芽)（2024–2026年度）
+  partners:
+    ja: 帝京大学 医学部との共同研究
+  image: assets/img/projects/perc_system.jpg
+  image_alt:
+    ja: 小型化した電子打診の計測装置。PC、オーディオインタフェース、オーディオアンプ、板状のピエゾスピーカによる加振器、振動ピックアップから成る。
+  tags: {ja: [電子打診, 音楽信号, インパルス応答, FVN, 医療・ヘルスケア]}
+  summary:
+    ja: >-
+      体の表面に当てた振動子から「メロディが聞こえる試験信号」を与え、体内を伝わった応答からインパルス応答を求める「電子打診」。
+      熟練した医師の技術だった打診を、自宅でスマートフォンを使って、心地よい音楽を聴きながら行える体調管理の手段にすることを目指す。
+  sections:
+    - heading: {ja: 背景}
+      body:
+        ja: >-
+          打診は、体をたたいたときの響き（インパルス応答）から臓器の位置や状態を推し量る、古くからの診察法である。
+          ただし、微細な音色の違いを聞き分ける必要があるため、熟練した医師にしかできない。
+          この研究は、スマートフォンで胎児の心拍を計測するシステムの開発から生まれた。聴診器を当てる最適な位置を一般の人が探すのは難しく、
+          それならば外から音を与えてその応答を調べればよい、という発想に至った。
+    - heading: {ja: しくみ}
+      body:
+        ja: >-
+          音響計測でインパルス応答を求めるときは、通常スイープ音などの試験信号を使う。本研究では、周波数領域ベルベット雑音（FVN）を
+          時間軸上に等間隔に並べることで、音の高さが知覚できる試験信号を作り、それをつなげてメロディにした。
+          体内を伝わった音や漏れ出た音も音楽に聞こえるので、測定される人にとって心地よいことが特長である。
+    - heading: {ja: これまでの成果}
+      results:
+        - year: "2025"
+          venue: 情報処理学会 全国大会 / FIT2025 / IEEE GCCE 2025
+          title:
+            ja: 音楽信号による打診の測定方法を確立
+          text:
+            ja: >-
+              すべての周波数で測定に十分なパワーをもち、かつ音の高さがはっきり知覚できる試験信号の構成法を示した。
+              約15秒の音楽信号で体内のインパルス応答を測定し、スイープ音（TSP信号）を用いた場合と同等の結果が得られることを確認した。
+        - year: "2025"
+          venue: 日本音響学会 2025年秋季研究発表会
+          title:
+            ja: 持ち運べる小型の計測装置
+          text:
+            ja: >-
+              大型の加振器やアンプを使っていた従来の装置に代えて、板状のピエゾスピーカと小型の振動ピックアップを用いた装置を構築し、
+              腹部に巻くバンドに固定して測定できるようにした。
+        - year: "2026"
+          venue: BIOCOM 2026
+          title:
+            ja: 好きな音楽を「測れる信号」に変える：食事の前後で胃の状態の変化を検出
+          text:
+            ja: >-
+              任意の音楽に、測定に必要なパワーを補う処理（signal safeguarding）を施すことで、音楽としての聞こえを保ったまま試験信号として使えるようにした。
+              食事の前後に胃の応答を測定したところ、スイープ音と同等の結果が得られ、状態の変化を検出できた。
+      image: assets/img/projects/perc_results.png
+      image_alt:
+        ja: 食事前後に測定した胃のインパルス応答のスペクトル。スイープ信号、FVN音楽信号、safeguardingを施した音楽信号2種の4条件の比較。
+    - heading: {ja: これから}
+      list:
+        ja:
+          - 健常者を対象に、電子打診で肝臓などの臓器の位置・大きさを推定する
+          - 妊婦を対象に胎位を推定し、胎児心拍を計測しやすい位置を特定する
+          - 肺の電子打診データを集め、AI（異常音検知）による肺炎症状の識別に取り組む
+          - 最終的にはスマートフォン1台で使えるシステムを目指す
+  grants: ["48254715", "48253682"]
+  match: "打診|percussion"
+
+- slug: own-voice
+  num: "05"
+  badge: lead
+  pi: 鳥谷
+  featured: false
+  status: active
+  eyebrow: OWN-VOICE PERCEPTION
+  short: {ja: 自己聴取音, en: Own voice}
+  title:
+    ja: なぜ録音した自分の声は「自分らしくない」のか
+    en: Why does your recorded voice not sound like "you"?
+  subtitle:
+    ja: 自己聴取音の「自分らしさ」と価値判断を説明する聴覚情報表現の探索
+    en: Auditory representations that explain "self-likeness" and value judgments of one's own voice
+  image: assets/img/projects/ownvoice_why.jpg
+  image_alt:
+    ja: 普段聞いている自分の声（気導音と骨導音からなる自己聴取音）と、録音して聞いた自分の声とが違って聞こえることを示す図
+    en: Illustration showing that the voice we normally hear (own voice via air and bone conduction) differs from our recorded voice
+  layers:
+    ja: [音響的特徴, 聴覚末梢の表現, 時間・周波数変調（STM）, 話者性（高次表現）]
+    en: [Acoustic features, Peripheral auditory representation, Spectro-temporal modulation, Speaker identity (high-level)]
+  tags: {ja: [自己聴取音, 骨導音声, 聴覚情報表現, 選好型ベイズ最適化], en: [Own-voice perception, Bone-conducted speech, Auditory representations, Preferential Bayesian optimization]}
+  summary:
+    ja: >-
+      各人にとって最も自分らしい自己聴取音を選好型ベイズ最適化で推定し、変形音声との違いを4段階の聴覚情報表現で比較。
+      「自分らしさ」「違和感」「不快感」がどの表現で説明されるかを明らかにする。
+    en: >-
+      For each person, the most "self-like" version of their own voice is estimated with preferential Bayesian optimization.
+      Differences from transformed voices are then compared across four levels of auditory representation to find which
+      level explains self-likeness, strangeness and unpleasantness.
+  sections:
+    - heading: {ja: 問い, en: Question}
+      body:
+        ja: >-
+          オンライン会議や動画配信、VR/AR の普及で、自分の声をマイクロホン越しに聞く機会は身近になった。
+          録音された自分の声を聞くと、多くの人は「確かに自分の声だが、普段聞いている声とは違う」と感じ、ときに違和感や不快感を覚える。
+          自己聴取音には空気を伝わる気導音だけでなく、頭蓋骨や軟組織を伝わる骨導音が含まれる。
+          これまで骨導音の物理特性を計測・模擬してきたが、ヒトが何を手掛かりに「自分らしい声」と判断するかは、物理の精密化だけでは説明できないことが明確になってきた。
+        en: >-
+          With online meetings, streaming and VR/AR, hearing one's own voice through a microphone has become common, and most
+          people feel that a recording "is my voice, but not the voice I usually hear". Our own voice reaches us via both
+          air and bone conduction. We have measured and simulated the physical properties of bone-conducted speech, but it
+          has become clear that physics alone cannot explain what cues people use to judge a voice as "their own".
+    - heading: {ja: アプローチ, en: Approach}
+      list:
+        ja:
+          - 自己聴取音参照刺激の推定：参加者自身の音声のスペクトル形状を変形し、「どちらが普段の自分の声に近いか」の二者択一を選好型ベイズ最適化で逐次利用して、各人に固有の自分らしい音響状態を推定する。
+          - 変形音声の主観評価：種々の変形音声について、自分らしさ・違和感・不快感を評価する。
+          - 4段階の情報表現での比較：音響的特徴、聴覚末梢の表現、時間・周波数変調（STM）、話者性を保持する音声モデル表現のそれぞれで参照刺激との距離を求め、表現類似性分析（RSA）で評価値との関係を調べる。
+        en:
+          - A personal "own-voice reference" is estimated by repeatedly asking which of two spectrally transformed recordings sounds closer to one's usual voice, driven by preferential Bayesian optimization.
+          - Self-likeness, strangeness and unpleasantness of various transformed voices are rated.
+          - Distances to the reference are computed in four representations — acoustic, peripheral auditory, spectro-temporal modulation (STM) and a speaker-preserving speech model — and related to the ratings with representational similarity analysis (RSA).
+    - heading: {ja: 期待される成果, en: Expected outcomes}
+      body:
+        ja: >-
+          「自分らしさ」「違和感」「不快感」がそれぞれ異なる聴覚情報表現で説明される、といった機能的な分離が得られれば、
+          ヒトが「自分の声だ」と判断する仕組みと「心地よい／不快だ」と価値を与える仕組みの関係を示すことができる。
+          工学的には、自己聴取音を自然に再現するために何を一致させればよいかを明確にし、オンラインコミュニケーション、
+          没入型VR/AR、音声アバター、音声変換などの自然性向上につながる。
+        en: >-
+          If self-likeness, strangeness and unpleasantness turn out to be explained by different representations, this will
+          reveal how judging "this is my voice" relates to judging a sound as pleasant or unpleasant. In engineering terms it
+          clarifies what must be matched to reproduce one's own voice naturally, benefiting online communication, immersive
+          VR/AR, voice avatars and voice conversion.
+  grants: ["42580335", "42580337", "48253706"]
+  match: "自己聴取|own[- ]voice|own perceived voice|speakers'? own|混合比|mixing ratio|話者自身|話者が知覚|遅延聴覚フィードバック|delayed auditory feedback|音色の知覚の個人性|音高弁別"
+
+- slug: bc-whisper
+  num: "06"
+  badge: lead
+  pi: 鳥谷
+  featured: false
+  status: active
+  eyebrow: BONE-CONDUCTED WHISPER INTERFACE
+  short: {ja: 骨導ささやき声, en: BC whisper}
+  title:
+    ja: 騒音の中でも、ささやき声で伝わる
+    en: Getting your message across in noise — with a whisper
+  subtitle:
+    ja: 高騒音環境での音声コミュニケーションに向けた骨導ささやき声の音声変換
+    en: Converting bone-conducted whispers into natural speech for communication in loud environments
+  image: assets/img/projects/bcwhisper_solution.jpg
+  image_alt:
+    ja: 高騒音環境では声が伝わりにくいという課題と、骨導マイクロホンで収音したささやき声をAIで通常音声に変換して伝える解決策を示す図
+    en: The problem of speech not getting through in a loud workplace, and the solution of converting bone-conducted whispers into normal speech with AI
+  tags: {ja: [骨導マイクロホン, ささやき声, 音声変換, 自己教師あり学習], en: [Bone-conduction microphone, Whispered speech, Voice conversion, Self-supervised learning]}
+  summary:
+    ja: >-
+      工場などの高騒音環境でも声が確実に伝わるよう、骨導マイクロホンで収音したささやき声を、
+      自己教師あり学習に基づく音声変換で自然な通常音声へ復元する。
+    en: >-
+      To make speech get through even in loud environments such as factories, we restore whispers captured by a
+      bone-conduction microphone into natural normal speech using self-supervised voice conversion.
+  sections:
+    - heading: {ja: 背景と目的, en: Background and aim}
+      body:
+        ja: >-
+          工場や建設現場などの高騒音環境では、声が周囲の騒音に埋もれて相手に伝わりにくい。
+          骨導マイクロホンは、頭部の組織を伝わる音声振動を皮膚表面から収音するため、空気を伝わる環境騒音の影響を受けにくい。
+          さらに、ささやき声は声帯振動を伴わず、周囲への音声の漏れを抑えられる。
+          骨導マイクロホンでささやき声を収音できれば、騒音下でも、周囲に気を遣わずに使える音声コミュニケーション手段になり得る。
+          一方で、骨導音声は体内を伝わる間に約2 kHz以上の高域成分が大きく減衰し、ささやき声は調波構造を欠くため、
+          骨導ささやき声はこもった、かすれた音になる。本研究は、これを自然で聞き取りやすい通常音声へ変換することを目指す。
+        en: >-
+          In loud environments such as factories and construction sites, speech is easily masked by noise. Bone-conduction
+          microphones pick up speech vibrations transmitted through head tissue from the skin surface and are therefore
+          robust to airborne noise, and whispering avoids vocal-fold vibration and limits how far the voice spreads.
+          Capturing whispers with a bone-conduction microphone could thus provide a way to communicate in noise without
+          disturbing others. However, bone-conducted speech loses components above about 2 kHz, and whispers lack harmonic
+          structure, so bone-conducted whispers sound muffled and hoarse. We aim to convert them into natural, intelligible
+          normal speech.
+    - heading: {ja: アプローチ, en: Approach}
+      image: assets/img/projects/bcwhisper_steps.jpg
+      image_alt: {ja: 研究のステップを示すブロック図, en: Block diagram of the research steps}
+      body:
+        ja: >-
+          大規模な骨導音声のコーパスは存在しないため、少数の気導・骨導の同時収録から骨導の伝達特性を模擬するフィルタを作り、
+          大量のささやき声・通常音声から疑似的な骨導ささやき声を合成してデータを拡張する。
+          これを用いて自己教師あり学習の音声表現（HuBERT）を学習し、骨導ささやき声と通常音声を共通の音声単位（units）に写像したうえで、
+          音声合成器で通常音声を生成する。テキストのラベルや大量の対応音声を必要としないのが特長である。
+        en: >-
+          Because no large bone-conducted speech corpus exists, we build a filter that simulates the bone-conduction path
+          from a small set of simultaneous air/bone recordings, and synthesize large amounts of pseudo bone-conducted
+          whispers from whispered and normal speech. With these data, a self-supervised speech representation (HuBERT) is
+          trained to map bone-conducted whispers and normal speech to shared speech units, from which normal speech is
+          synthesized. No text labels or large parallel corpora are required.
+    - heading: {ja: 現在までの成果, en: Results so far}
+      results:
+        - year: "2026"
+          venue: SPECOM 2026
+          pub: "55619785"
+          title:
+            ja: 疑似骨導データ拡張と自己教師あり音声変換による骨導ささやき声の復元
+            en: Restoring bone-conducted whispers with self-supervised voice conversion and pseudo-BC data augmentation
+          figure: {value: "1.48 → 4.02", label: {ja: こもり感の主観評価（5段階・英語音声）, en: "muffledness score (5-point, English)"}}
+          text:
+            ja: >-
+              ささやき声→通常音声の変換法 WESPER を基に、疑似骨導ささやき声で音声表現を再学習する枠組みを提案した。
+              聴取実験では、かすれ感（2.05→2.93）とこもり感（1.48→4.02）がいずれも有意に改善し、
+              客観指標 UTMOS も 1.25 から 2.10 へ向上した。英語のみで学習したモデルでも日本語音声で同様の改善がみられた。
+              一方、調音・韻律の自然さには課題が残った。
+            en: >-
+              Building on WESPER, a whisper-to-normal voice conversion method, we retrained the speech representation with
+              pseudo bone-conducted whispers. Listening tests showed significant improvements in hoarseness (2.05→2.93)
+              and muffledness (1.48→4.02), and UTMOS rose from 1.25 to 2.10. Similar trends were observed for Japanese
+              speech with a model trained only on English. Naturalness of articulation and prosody remained a challenge.
+        - year: "2026"
+          venue: {ja: 日本音響学会 第156回（2026年秋季）研究発表会, en: ASJ Autumn Meeting 2026}
+          pub: "55619896"
+          title:
+            ja: 音声単位の系列変換による自然性と認識精度の向上
+            en: Improving naturalness and recognizability with unit-sequence conversion
+          figure: {value: "92 → 66 %", label: {ja: 単語誤り率（WESPER → 提案法）, en: "word error rate (WESPER → proposed)"}}
+          text:
+            ja: >-
+              2系統のデータ拡張で約760時間の疑似パラレルデータを構築し、骨導ささやき声側から通常音声側への音声単位の系列変換を教師あり学習で加えた。WESPER単独と比べて、UTMOS は女性 1.88→3.42、男性 2.43→3.52 と有意に向上し、
+              音声認識の単語誤り率は 92.4% から 65.7% に低減した。
+            en: >-
+              We built about 760 hours of pseudo-parallel data through two augmentation streams and added supervised
+              conversion of speech-unit sequences from the bone-conducted-whisper side to the normal-speech side. Compared
+              with WESPER alone, UTMOS improved significantly (female 1.88→3.42, male 2.43→3.52) and the word error rate of
+              speech recognition fell from 92.4% to 65.7%.
+    - heading: {ja: 今後の展開, en: Next steps}
+      body:
+        ja: >-
+          実際に収録した骨導ささやき声での変換試験と、聴取者による明瞭度・自然性の評価を進める。
+          さらに、骨導による収音と提示を組み合わせ、耳を塞がずに騒音下でやりとりできる双方向の音声コミュニケーションの実現をめざす。
+        en: >-
+          Next, we will test conversion on recorded bone-conducted whispers and evaluate intelligibility and naturalness
+          with listeners, aiming ultimately at bidirectional, open-ear speech communication in noise that combines
+          bone-conduction pickup and playback.
+  grants: []
+  match: "ささやき|whisper"
+
+- slug: kansei
+  num: "—"
+  badge: lead
+  pi: 小澤
+  featured: false
+  status: ended
+  period: {ja: 2022年度}
+  eyebrow: KANSEI ENGINEERING OF SOUND
+  short: {ja: 音の感性評価, en: Kansei of sound}
+  title:
+    ja: 音の「感じ方」を測り、ものづくりに活かす
+  subtitle:
+    ja: 臨場感・音色の感性評価と、製品の音のデザイン
+  funding:
+    ja: アルプスアルパイン（株）との共同研究
+  layers:
+    ja: [音の印象を言葉で集める, 心理実験で尺度化, 統計解析でモデル化, 製品の音のデザインへ]
+  tags: {ja: [感性工学, 臨場感, 音色, 心理実験, 一対比較法]}
+  summary:
+    ja: >-
+      「臨場感」や「音色」のように言葉にしにくい音の印象を、心理実験と統計解析で定量化する。
+      音の感性評価として長く続けてきた研究を土台に、企業との共同研究で製品の音のデザインにも取り組む。
+  sections:
+    - heading: {ja: これまでの研究}
+      list:
+        ja:
+          - 視聴覚臨場感の定量的評価：臨場感が「量」「美的」「音情報」「音像定位」などの因子から成る多次元的な感覚であることを示した（科研費 基盤研究(C) 1999–2000年度）。
+          - 感性プロセスの階層構造：基礎感性から芸術感性に至る階層モデルを、感性表現語を用いた実験で検証した（科研費 基盤研究(C) 2003–2004年度）。
+          - 多数の試料を効率よく評価できる「ダイアゴナル一対比較法」を提案した（科研費 挑戦的萌芽研究 2008–2009年度）。
+    - heading: {ja: 最近の成果}
+      body:
+        ja: >-
+          アルプスアルパイン（株）との共同研究（2022年度）の成果が、2025年に書籍（Springer）と日本感性工学会の英文論文誌
+          International Journal of Affective Engineering に掲載された。
+  grants: []
+  match: "感性|Kansei|affective|臨場感|sense of presence|音質評価|sound quality"
+

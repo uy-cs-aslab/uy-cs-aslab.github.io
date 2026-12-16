@@ -1,0 +1,174 @@
+{
+ "total_items": 4,
+ "items": [
+  {
+   "rm:id": "47329563",
+   "research_project_title": {
+    "ja": "多次元時空間スペクトルにおける特異点に着眼した音オブジェクト抽出・再生手法の確立",
+    "en": "Development of a method for extracting and reproducing sound objects focusing on singular points in multi-dimensional spatio-temporal spectra"
+   },
+   "offer_organization": {
+    "ja": "日本学術振興会",
+    "en": "Japan Society for the Promotion of Science"
+   },
+   "system_name": {
+    "ja": "科学研究費助成事業",
+    "en": "Grants-in-Aid for Scientific Research"
+   },
+   "category": {
+    "ja": "基盤研究(B)",
+    "en": "Grant-in-Aid for Scientific Research (B)"
+   },
+   "from_date": "2024-04-01",
+   "to_date": "2028-03-31",
+   "identifiers": {
+    "grant_number": [
+     "24K02958"
+    ]
+   },
+   "see_also": [
+    {
+     "label": "kaken",
+     "@id": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-24K02958"
+    }
+   ],
+   "investigators": {
+    "ja": [
+     {
+      "name": "小澤 賢司"
+     },
+     {
+      "name": "坂本 修一"
+     },
+     {
+      "name": "渡辺 貫治"
+     },
+     {
+      "name": "鳥谷 輝樹"
+     }
+    ]
+   }
+  },
+  {
+   "rm:id": "48254715",
+   "research_project_title": {
+    "ja": "音楽信号を用いた電子打診による体調管理の支援可能性の探求",
+    "en": "Exploring the Potential of Health Management Support through Electronic Percussion Using Musical Signals"
+   },
+   "offer_organization": {
+    "ja": "日本学術振興会",
+    "en": "Japan Society for the Promotion of Science"
+   },
+   "system_name": {
+    "ja": "科学研究費助成事業",
+    "en": "Grants-in-Aid for Scientific Research"
+   },
+   "category": {
+    "ja": "挑戦的研究(萌芽)",
+    "en": "Grant-in-Aid for Challenging Research (Exploratory)"
+   },
+   "from_date": "2024-06",
+   "to_date": "2027-03",
+   "identifiers": {
+    "grant_number": [
+     "24K22337"
+    ]
+   },
+   "see_also": [
+    {
+     "label": "kaken",
+     "@id": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-24K22337"
+    }
+   ],
+   "investigators": {
+    "ja": [
+     {
+      "name": "小澤 賢司"
+     },
+     {
+      "name": "鳥谷 輝樹"
+     },
+     {
+      "name": "木戸 浩一郎"
+     }
+    ]
+   }
+  },
+  {
+   "rm:id": "30042667",
+   "research_project_title": {
+    "ja": "時空間スペクトルにおける特異点に着目した音源分離手法の開発",
+    "en": "時空間スペクトルにおける特異点に着目した音源分離手法の開発"
+   },
+   "offer_organization": {
+    "ja": "日本学術振興会",
+    "en": "Japan Society for the Promotion of Science"
+   },
+   "system_name": {
+    "ja": "科学研究費助成事業",
+    "en": "Grants-in-Aid for Scientific Research"
+   },
+   "category": {
+    "ja": "基盤研究(C)",
+    "en": "Grant-in-Aid for Scientific Research (C)"
+   },
+   "from_date": "2020-04",
+   "to_date": "2024-03",
+   "research_project_owner_role": "principal_investigator",
+   "investigators": {
+    "ja": [
+     {
+      "name": "小澤 賢司"
+     }
+    ]
+   }
+  },
+  {
+   "rm:id": "14678785",
+   "research_project_title": {
+    "ja": "音響信号処理と人工知能技術との融合による音響空間全周収録法の確立",
+    "en": "音響信号処理と人工知能技術との融合による音響空間全周収録法の確立"
+   },
+   "offer_organization": {
+    "ja": "日本学術振興会",
+    "en": "Japan Society for the Promotion of Science"
+   },
+   "system_name": {
+    "ja": "科学研究費助成事業",
+    "en": "Grants-in-Aid for Scientific Research"
+   },
+   "category": {
+    "ja": "基盤研究(C)",
+    "en": "Grant-in-Aid for Scientific Research (C)"
+   },
+   "from_date": "2016-04",
+   "to_date": "2019-03",
+   "identifiers": {
+    "grant_number": [
+     "16K06384"
+    ]
+   },
+   "see_also": [
+    {
+     "label": "kaken",
+     "@id": "https://kaken.nii.ac.jp/grant/KAKENHI-PROJECT-16K06384"
+    }
+   ],
+   "research_project_owner_role": "principal_investigator",
+   "investigators": {
+    "ja": [
+     {
+      "name": "小澤 賢司"
+     },
+     {
+      "name": "坂本 修一"
+     },
+     {
+      "name": "森勢 将雅"
+     }
+    ]
+   }
+  }
+ ],
+ "_note": "プレビュー用の一部データ。GitHub Actions の初回実行で researchmap の全データに置き換わります。"
+}

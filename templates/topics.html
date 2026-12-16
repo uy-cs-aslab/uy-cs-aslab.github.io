@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set active = 'topics' %}
+{% block title %}トピックス｜{{ site.name.ja }}{% endblock %}
+{% block main %}
+<div class="wrap page">
+  <div class="block-head">
+    <div><span class="eyebrow">TOPICS</span><h1 class="page-title">トピックス</h1>
+      <p>論文・学会発表・受賞は、教員の researchmap から毎日自動で掲載されます。</p></div>
+    {{ m.topic_filters(t) }}
+  </div>
+  <nav class="year-jump" aria-label="年へ移動">{% for y in years %}<a href="#y{{ y }}">{{ y }}</a>{% endfor %}</nav>
+  {% set ns = namespace(y=None) %}
+  {% for g in months %}
+  <section class="month"{% if g.year != ns.y %} id="y{{ g.year }}"{% set ns.y = g.year %}{% endif %}>
+    <h2 class="month-head">{{ g.year }}<span>/{{ g.month }}</span></h2>
+    {{ m.topic_list(g['items'], t) }}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}assets/js/site.js" defer></script>{% endblock %}

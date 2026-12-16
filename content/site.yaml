@@ -1,0 +1,46 @@
+# サイト全体の設定（研究室名・所属・リンク・トップの文言）
+base_url: https://uy-cs-aslab.github.io
+
+# 業績を取得する教員の researchmap ID（scripts/fetch_researchmap.py が使う）
+researchmap_ids: [sabuchan, t-toya]
+
+name:
+  ja: 聴覚・音情報処理研究室
+  en: Auditory and Acoustic Information Processing Laboratory
+name_formal:
+  ja: 小澤・鳥谷研究室
+  en: Ozawa & Toya Laboratory
+affiliation:
+  ja: 山梨大学 工学部 コンピュータ理工学科
+  en: Department of Computer Science and Engineering, University of Yamanashi
+
+hero:
+  eyebrow: HEARING · ACOUSTIC SIGNAL PROCESSING · KANSEI ENGINEERING
+  lead:
+    ja: ヒトの聴覚のしくみと音の感じ方を手がかりに、音を「聞き分ける・届ける・診る」技術をつくる。
+    en: Building technologies that separate, deliver and diagnose with sound, grounded in how humans hear and feel it.
+  # 研究のキーワード（トップに表示）
+  keywords:
+    ja: [聴覚科学, 音響信号処理, マイクロホンアレイ, 骨導音, 医療・ヘルスケア応用]
+
+address:
+  ja: 〒400-8511 山梨県甲府市武田4-3-11 山梨大学 甲府キャンパス
+  en: 4-3-11 Takeda, Kofu, Yamanashi 400-8511, Japan
+
+# トップに表示するトピックス件数
+top_topics_count: 6
+# researchmap から自動でトピックスを作る期間（この日付以降の業績）
+# 2026年9月までのトピックスは topics.yaml に手書きで移行済みのため、重複しないように10月以降とする
+auto_topics_since: 2026-10-01
+
+# フッターのリンク
+links:
+  - {label: 山梨大学 工学部, url: "https://www.eng.yamanashi.ac.jp/"}
+  - {label: "researchmap（小澤）", url: "https://researchmap.jp/sabuchan"}
+  - {label: "researchmap（鳥谷）", url: "https://researchmap.jp/t-toya"}
+  - {label: 鳥谷 個人HP, url: "https://teruki-toya.github.io/"}
+
+# 過去の研究室ページ（学生が作成したもの）
+past_sites:
+  - {label: 2025年度版, url: "https://t22cs046.github.io/ozawa_toyalab_2025hp/"}
+  - {label: 2024年度版, url: "https://g25tk015.github.io/ozawa-toyalab_2024hp/"}

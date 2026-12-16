@@ -1,0 +1,15 @@
+# 自動処理の例外設定
+# 業績ID は researchmap の各業績ページURL末尾の数字です。
+
+# HP に出さない業績
+hide: []
+
+# 自動トピックスに出さない業績
+topics_hide: []
+
+# 業績の分類を個別に変える（journal / chapter / intl_reviewed / intl_other / research_meeting / domestic / books / patents / awards）
+category: {}
+
+# 業績を特定のプロジェクトに足す／外す（業績ID: プロジェクトのslug）
+project_add: {}
+project_remove: {}

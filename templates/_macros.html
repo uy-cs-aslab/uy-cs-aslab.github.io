@@ -1,0 +1,75 @@
+{% macro topic_list(topics, t) %}
+<ul class="news-list">
+{% for n in topics %}
+  <li class="news-item" data-kind="{{ n.kind }}">
+    <span class="news-date">{{ dot_date(n.date) }}</span>
+    <span class="chip chip-{{ n.kind }}">{{ t['kind_' ~ n.kind] }}</span>
+    <div class="news-text">
+      {% if n.url %}<a href="{{ n.url }}" rel="noopener">{{ n.html }}</a>{% else %}{{ n.html }}{% endif %}
+      {% if n.image %}<img class="news-img" src="{{ root }}{{ n.image }}" alt="" loading="lazy">{% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro topic_filters(t) %}
+<div class="pill-row" data-filter-group="news" role="group" aria-label="種類で絞り込み">
+  <button type="button" class="pill" aria-pressed="true" data-kind="all">{{ t.all }}</button>
+  {% for k in ['paper','talk','award','event','other'] %}<button type="button" class="pill" aria-pressed="false" data-kind="{{ k }}">{{ t['kind_' ~ k] }}</button>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro badge(p) %}
+{# 代表・担当教員はカードには出さない（プロジェクトページで小さく表示） #}
+{% if p.status == 'ended' %}<span class="badge badge-outline">終了</span>{% endif %}
+{% if p.todo %}<span class="badge badge-todo">下書き・要追記</span>{% endif %}
+{% endmacro %}
+
+{% macro pi_line(p) %}
+{% if p.pi %}{% for f in members.faculty if f.name.startswith(p.pi) %}<p class="pi-line">{{ '担当' if p.badge == 'collab' else '研究代表' }}：{{ f.name }} {{ f.title }}</p>{% endfor %}{% endif %}
+{% endmacro %}
+
+{% macro layers_art(p) %}
+<div class="layers" aria-hidden="true">
+  {% for l in L(p.layers, 'ja') %}<div class="layer layer-{{ loop.index }}"><span>{{ '%02d' % loop.index }}</span>{{ l }}</div>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro project_card(p, root, big=false) %}
+<a class="pcard {{ 'pcard-big' if big else 'pcard-small' }}" href="{{ root }}research/{{ p.slug }}.html">
+  <div class="pcard-media">
+    {% if p.image %}<img src="{{ root }}{{ p.image }}" alt="{{ L(p.image_alt, 'ja') }}" loading="lazy">
+    {% elif p.layers %}{{ layers_art(p) }}{% endif %}
+  </div>
+  <div class="pcard-body">
+    <div class="badges">{{ badge(p) }}{% if p.funding %}<span class="badge badge-ghost">{{ L(p.funding, 'ja')|jp }}</span>{% endif %}</div>
+    <span class="eyebrow">No.{{ p.num }} · {{ p.eyebrow }}</span>
+    <h3>{{ L(p.title, 'ja')|jpc }}</h3>
+    <p>{{ L(p.summary, 'ja')|jp }}</p>
+    {% if p.partners %}<p class="partners">{{ L(p.partners, 'ja')|jp }}</p>{% endif %}
+    <div class="tags">{% for g in L(p.tags, 'ja') %}<span class="tag">{{ g }}</span>{% endfor %}</div>
+  </div>
+</a>
+{% endmacro %}
+
+{% macro pub_item(i, root, proj_by_slug, show_year=true) %}
+<li class="pub" data-cat="{{ i.cat }}" data-fy="{{ i.fy or '' }}" data-proj="{{ i.projects|join(' ') }}">
+  {% if show_year %}<span class="pub-year">{{ i.date[:4] }}</span>{% endif %}
+  <div class="pub-body">
+    <p class="pub-cite">{{ i.cite_ja }}</p>
+    <div class="pub-meta">
+      {% for s in i.projects %}<a class="tag" href="{{ root }}research/{{ s }}.html">No.{{ proj_by_slug[s].num }} {{ L(proj_by_slug[s].short, 'ja') }}</a>{% endfor %}
+      {% for l in i.links %}<a class="pub-link" href="{{ l.url }}" rel="noopener">{{ l.label }} ↗</a>{% endfor %}
+    </div>
+  </div>
+</li>
+{% endmacro %}
+
+{% macro grant_row(g, show_pi=true) %}
+<li class="grant{% if not g.active %} past{% endif %}">
+  <span class="badge badge-ghost">{{ ('代表：' ~ g.pi) if g.pi else '分担' }}</span>
+  <div><strong>{{ L(g.raw.research_project_title, 'ja')|jp }}</strong>
+    <span class="muted">{{ L(g.raw.offer_organization, 'ja') }} {{ L(g.raw.system_name, 'ja') }}{% if g.raw.category %} · {{ L(g.raw.category, 'ja') }}{% endif %} · {{ g.from }}–{{ g.to }}{% if g.kaken %} · <a href="{{ g.kaken }}" rel="noopener">KAKEN ↗</a>{% endif %}</span></div>
+</li>
+{% endmacro %}

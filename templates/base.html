@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ site.name.ja }}（{{ site.name_formal.ja }}）｜{{ site.affiliation.ja }}{% endblock %}</title>
+<meta name="description" content="{{ site.name.ja }}（{{ site.name_formal.ja }}）— {{ site.affiliation.ja }}。{{ L(site.hero.lead, 'ja') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ root }}assets/css/style.css">
+<link rel="icon" href="{{ root }}assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:image" content="{{ site.base_url }}/assets/img/hero.jpg">
+</head>
+<body>
+<a class="skip" href="#main">メインへ移動</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ root }}index.html">
+      <img class="brand-mark" src="{{ root }}assets/img/favicon.svg" alt="" width="36" height="36">
+      <span class="brand-name">{{ site.name.ja }}<span class="brand-sub">{{ site.name_formal.ja }}</span></span>
+    </a>
+    <nav class="nav" aria-label="メインメニュー">
+      {% for key, href, ja, en in [('topics','topics.html','トピックス','TOPICS'),('research','research/index.html','研究プロジェクト','RESEARCH'),('pubs','publications.html','業績','PUBLICATIONS'),('members','members.html','メンバー','MEMBERS'),('lab','lab.html','研究室紹介','LAB')] %}
+      <a href="{{ root }}{{ href }}"{% if active == key %} aria-current="page"{% endif %}><span class="nav-en">{{ en }}</span>{{ ja }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-id">
+      <strong>{{ site.name.ja }}（{{ site.name_formal.ja }}）</strong>
+      <span lang="en">{{ site.name.en }}</span>
+      <span>{{ site.affiliation.ja|jp }}</span>
+      <span>{{ site.address.ja|jp }}</span>
+    </div>
+    <div class="footer-links">
+      {% for l in site.links %}<a href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% endfor %}
+      <span class="muted">過去の研究室ページ：{% for l in site.past_sites %}<a href="{{ l.url }}" rel="noopener">{{ l.label }}</a>{% if not loop.last %}／{% endif %}{% endfor %}</span>
+    </div>
+  </div>
+  <div class="wrap footer-meta">業績・発表のトピックスは researchmap から自動更新 · 最終更新: {{ today.isoformat() }}</div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

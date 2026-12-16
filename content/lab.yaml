@@ -1,0 +1,15 @@
+# 研究室紹介ページ
+# 写真を足すときは assets/img/lab/ に画像を置き、photos に1行追加します。
+intro: >-
+  山梨大学 甲府キャンパスにある、小澤・鳥谷研究室の居室の様子です。
+  学生一人ひとりのデスクのほか、打ち合わせや休憩に使える共用スペースがあります。
+
+photos:
+  - {src: assets/img/lab/lab.jpg, caption: 研究室}
+  - {src: assets/img/lab/desk.jpg, caption: デスク}
+  - {src: assets/img/lab/books.jpg, caption: 書籍}
+  - {src: assets/img/lab/sofa.jpg, caption: 共用ソファ・デスク}
+  - {src: assets/img/lab/clothes.jpg, caption: 洋服掛け}
+  - {src: assets/img/lab/coffee.jpg, caption: 給湯器・コーヒーメーカー}
+  - {src: assets/img/lab/refrigerator.jpg, caption: 冷蔵庫・電子レンジ}
+  - {src: assets/img/lab/airpurifier.jpg, caption: 空気清浄機}

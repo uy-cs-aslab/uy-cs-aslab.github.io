@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% set active = 'members' %}
+{% block title %}メンバー｜{{ site.name.ja }}{% endblock %}
+{% block main %}
+<div class="wrap page">
+  <div class="block-head"><div><span class="eyebrow">MEMBERS</span><h1 class="page-title">メンバー</h1><p>{{ members.year }}</p></div></div>
+
+  <div class="faculty-grid">
+    {% for f in members.faculty %}
+    <article class="faculty">
+      <div class="faculty-head">
+        <span class="avatar" aria-hidden="true">{{ f.name[0] }}</span>
+        <div>
+          <span class="faculty-title">{{ f.title }}</span>
+          <h2>{{ f.name }}</h2>
+          <span class="muted" lang="en">{{ f.name_en }} · {{ f.title_en }}</span>
+        </div>
+      </div>
+      <div class="tags">{% for k in f.keywords %}<span class="tag">{{ k }}</span>{% endfor %}</div>
+      <div class="link-row">
+        {% if f.researchmap %}<a href="{{ f.researchmap }}" rel="noopener">researchmap ↗</a>{% endif %}
+        {% if f.homepage %}<a href="{{ f.homepage }}" rel="noopener">個人ページ ↗</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  {% for g in members.students %}
+  <section class="student-group">
+    <h2>{{ g.group }} <span class="count">{{ g.members|length }}名</span></h2>
+    <ul class="student-list">{% for s in g.members %}<li>{{ s.name }}</li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

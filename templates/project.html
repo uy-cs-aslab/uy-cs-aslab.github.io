@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set active = 'research' %}
+{% block title %}{{ L(p.title, 'ja') }}｜{{ site.name.ja }}{% endblock %}
+{% block main %}
+<article class="project">
+  <header class="project-hero">
+    <div class="wrap project-hero-inner">
+      <div class="project-hero-text">
+        <a class="back" href="{{ root }}research/index.html">{{ t.back_research }}</a>
+        <div class="badges">{{ m.badge(p) }}{% if p.funding %}<span class="badge badge-ghost">{{ L(p.funding, 'ja')|jp }}</span>{% endif %}</div>
+        <span class="eyebrow">No.{{ p.num }} · {{ p.eyebrow }}</span>
+        <h1>{{ L(p.title, 'ja')|jpc }}</h1>
+        {% if p.subtitle %}<p class="subtitle">{{ L(p.subtitle, 'ja')|jpc }}</p>{% endif %}
+        <p class="lead">{{ L(p.summary, 'ja')|jp }}</p>
+        {% if p.partners %}<p class="partners">{{ L(p.partners, 'ja')|jp }}</p>{% endif %}
+        {{ m.pi_line(p) }}
+        <div class="tags">{% for g in L(p.tags, 'ja') %}<span class="tag">{{ g }}</span>{% endfor %}</div>
+        {% if p.partner_url %}<a class="more" href="{{ p.partner_url }}" rel="noopener">{{ p.partner_url }} ↗</a>{% endif %}
+      </div>
+      <figure class="project-hero-fig">
+        {% if p.image %}<img src="{{ root }}{{ p.image }}" alt="{{ L(p.image_alt, 'ja') }}">
+        {% elif p.layers %}{{ m.layers_art(p) }}{% endif %}
+      </figure>
+    </div>
+  </header>
+
+  <div class="wrap project-body">
+    {% if p.todo %}
+    <aside class="todo-box">
+      <strong>下書き：追記が必要な情報</strong>
+      <ul>{% for x in p.todo %}<li>{{ x }}</li>{% endfor %}</ul>
+    </aside>
+    {% endif %}
+    {% for s in p.sections %}
+    <section class="psec">
+      <h2>{{ L(s.heading, 'ja')|jp }}</h2>
+      <div class="psec-content">
+        {% if s.intro %}<p>{{ L(s.intro, 'ja') }}</p>{% endif %}
+        {% if s.body %}<p>{{ L(s.body, 'ja') }}</p>{% endif %}
+        {% if s.results %}
+        <ol class="results">
+          {% for r in s.results %}
+          <li class="result">
+            <div class="result-head"><span class="result-year">{{ r.year }}</span><span class="result-venue">{{ L(r.venue, 'ja') }}</span></div>
+            <h3>{{ L(r.title, 'ja')|jpc }}</h3>
+            {% if r.figure %}<p class="result-fig"><span class="v">{{ r.figure.value }}</span><span class="l">{{ L(r.figure.label, 'ja') }}</span></p>{% endif %}
+            <p>{{ L(r.text, 'ja') }}</p>
+            {% set pubs = (r.pub if r.pub is not string else [r.pub]) if r.pub else [] %}
+            {% for pid in pubs if pid in items_by_id %}{% set it = items_by_id[pid] %}
+            <p class="result-pub">{{ it.cite_ja }}{% for l in it.links %} <a class="pub-link" href="{{ l.url }}" rel="noopener">{{ l.label }} ↗</a>{% endfor %}</p>
+            {% endfor %}
+          </li>
+          {% endfor %}
+        </ol>
+        {% endif %}
+        {% if s.list %}<ol class="steps">{% for x in L(s.list, 'ja') %}<li>{{ x }}</li>{% endfor %}</ol>{% endif %}
+        {% if s.image %}<figure class="psec-fig"><img src="{{ root }}{{ s.image }}" alt="{{ L(s.image_alt, 'ja') }}" loading="lazy"></figure>{% endif %}
+      </div>
+    </section>
+    {% endfor %}
+
+    {% if pgrants %}
+    <section class="psec">
+      <h2>{{ t.related_grants }}</h2>
+      <ul class="grant-list compact">{% for g in pgrants %}{{ m.grant_row(g) }}{% endfor %}</ul>
+    </section>
+    {% endif %}
+
+    {% if rel %}
+    <section class="psec">
+      <h2>{{ t.related_pubs }} <span class="count">{{ rel|length }}</span></h2>
+      <ul class="pub-list">
+        {% for i in rel %}{{ m.pub_item(i, root, proj_by_slug) }}{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}
